@@ -2270,6 +2270,434 @@ paths:
           $ref: '#/components/responses/onUnauthorized'
         '403':
           $ref: '#/components/responses/onForbidden'
+  /client/{clientId}/qinq:
+    parameters:
+    - $ref: '#/components/parameters/clientId'
+    get:
+      tags:
+      - Client
+      summary: List QinQ taggings on a client
+      description: Return an array of QinQ taggings directly on a client, with no physical port above the tagging
+      operationId: get-client-clientId-qinq
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/portQinQ'
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/portQinQ'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - $ref: '#/components/parameters/timestamps'
+      - $ref: '#/components/parameters/url'
+      - $ref: '#/components/parameters/filter_remoteAssociation'
+      - $ref: '#/components/parameters/subscribe'
+      - $ref: '#/components/parameters/scope'
+      - $ref: '#/components/parameters/access_token'
+    post:
+      tags:
+      - Client
+      summary: Add a QinQ tagging to a client
+      description: Add a new QinQ tagging directly on a client, with no physical port above the tagging
+      operationId: post-client-clientId-qinq
+      requestBody:
+        description: Definition of the QinQ tagging
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/portQinQCreate'
+      responses:
+        '201':
+          $ref: '#/components/responses/onCreate'
+        '400':
+          $ref: '#/components/responses/onBadRequest'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '409':
+          $ref: '#/components/responses/onConflict'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - *id001
+      - *id002
+    options:
+      operationId: options-client-clientId-qinq
+      summary: Verbs that the caller may use
+      tags:
+      - Client
+      description: The server answers with the verbs that the caller may use on the object that the URL names.  A request that carries a bearer token receives the verbs that the access controls of the directory permit that caller, and a Cross-Origin Resource Sharing (CORS) preflight receives the verbs that the endpoint declares.  The section 'Verbs that a caller may use' describes both answers.
+      security:
+      - {}
+      - AccessToken: []
+      responses:
+        '204':
+          $ref: '#/components/responses/onOptions'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+  /client/{clientId}/qinq/{qinqId}:
+    parameters:
+    - $ref: '#/components/parameters/clientId'
+    - $ref: '#/components/parameters/qinqId'
+    get:
+      tags:
+      - Client
+      summary: Get a QinQ tagging
+      description: Return a QinQ tagging directly on a client, with no physical port above the tagging
+      operationId: get-client-clientId-qinq-qinqId
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/portQinQ'
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/portQinQ'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - $ref: '#/components/parameters/timestamps'
+      - $ref: '#/components/parameters/url'
+    put:
+      tags:
+      - Client
+      summary: Replace a QinQ tagging
+      description: Replace a QinQ tagging directly on a client, with no physical port above the tagging.  A field set to null is removed, the same as a field left out.
+      operationId: put-client-clientId-qinq-qinqId
+      requestBody:
+        description: New definition of the QinQ tagging
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/portQinQReplace'
+      responses:
+        '200':
+          description: OK
+        '400':
+          $ref: '#/components/responses/onBadRequest'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - *id001
+      - *id002
+    patch:
+      tags:
+      - Client
+      summary: Update a QinQ tagging
+      description: Partially update a QinQ tagging directly on a client, with no physical port above the tagging
+      operationId: patch-client-clientId-qinq-qinqId
+      requestBody:
+        description: Partial definition of the QinQ tagging
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/portQinQPatch'
+      responses:
+        '200':
+          description: OK
+        '400':
+          $ref: '#/components/responses/onBadRequest'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - *id001
+      - *id002
+    delete:
+      tags:
+      - Client
+      summary: Delete a QinQ tagging
+      description: Delete a QinQ tagging directly on a client, with no physical port above the tagging
+      operationId: delete-client-clientId-qinq-qinqId
+      responses:
+        '200':
+          description: OK
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+    options:
+      operationId: options-client-clientId-qinq-qinqId
+      summary: Verbs that the caller may use
+      tags:
+      - Client
+      description: The server answers with the verbs that the caller may use on the object that the URL names.  A request that carries a bearer token receives the verbs that the access controls of the directory permit that caller, and a Cross-Origin Resource Sharing (CORS) preflight receives the verbs that the endpoint declares.  The section 'Verbs that a caller may use' describes both answers.
+      security:
+      - {}
+      - AccessToken: []
+      responses:
+        '204':
+          $ref: '#/components/responses/onOptions'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+  /client/{clientId}/stag:
+    parameters:
+    - $ref: '#/components/parameters/clientId'
+    get:
+      tags:
+      - Client
+      summary: List S-tag taggings on a client
+      description: Return an array of S-tag taggings directly on a client, with no physical port above the tagging
+      operationId: get-client-clientId-stag
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/portPhysStag'
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/portPhysStag'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - $ref: '#/components/parameters/timestamps'
+      - $ref: '#/components/parameters/url'
+      - $ref: '#/components/parameters/filter_remoteAssociation'
+      - $ref: '#/components/parameters/subscribe'
+      - $ref: '#/components/parameters/scope'
+      - $ref: '#/components/parameters/access_token'
+    post:
+      tags:
+      - Client
+      summary: Add a S-tag tagging to a client
+      description: Add a new S-tag tagging directly on a client, with no physical port above the tagging
+      operationId: post-client-clientId-stag
+      requestBody:
+        description: Definition of the S-tag tagging
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/portPhysStagCreate'
+      responses:
+        '201':
+          $ref: '#/components/responses/onCreate'
+        '400':
+          $ref: '#/components/responses/onBadRequest'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '409':
+          $ref: '#/components/responses/onConflict'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - *id001
+      - *id002
+    options:
+      operationId: options-client-clientId-stag
+      summary: Verbs that the caller may use
+      tags:
+      - Client
+      description: The server answers with the verbs that the caller may use on the object that the URL names.  A request that carries a bearer token receives the verbs that the access controls of the directory permit that caller, and a Cross-Origin Resource Sharing (CORS) preflight receives the verbs that the endpoint declares.  The section 'Verbs that a caller may use' describes both answers.
+      security:
+      - {}
+      - AccessToken: []
+      responses:
+        '204':
+          $ref: '#/components/responses/onOptions'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+  /client/{clientId}/stag/{svlan}:
+    parameters:
+    - $ref: '#/components/parameters/clientId'
+    - $ref: '#/components/parameters/svlan'
+    get:
+      tags:
+      - Client
+      summary: Get a S-tag tagging
+      description: Return a S-tag tagging directly on a client, with no physical port above the tagging
+      operationId: get-client-clientId-stag-svlan
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/portPhysStag'
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/portPhysStag'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - $ref: '#/components/parameters/timestamps'
+      - $ref: '#/components/parameters/url'
+    put:
+      tags:
+      - Client
+      summary: Replace a S-tag tagging
+      description: Replace a S-tag tagging directly on a client, with no physical port above the tagging.  A field set to null is removed, the same as a field left out.
+      operationId: put-client-clientId-stag-svlan
+      requestBody:
+        description: New definition of the S-tag tagging
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/portPhysStagReplace'
+      responses:
+        '200':
+          description: OK
+        '400':
+          $ref: '#/components/responses/onBadRequest'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - *id001
+      - *id002
+    patch:
+      tags:
+      - Client
+      summary: Update a S-tag tagging
+      description: Partially update a S-tag tagging directly on a client, with no physical port above the tagging
+      operationId: patch-client-clientId-stag-svlan
+      requestBody:
+        description: Partial definition of the S-tag tagging
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/portPhysStagPatch'
+      responses:
+        '200':
+          description: OK
+        '400':
+          $ref: '#/components/responses/onBadRequest'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - *id001
+      - *id002
+    delete:
+      tags:
+      - Client
+      summary: Delete a S-tag tagging
+      description: Delete a S-tag tagging directly on a client, with no physical port above the tagging
+      operationId: delete-client-clientId-stag-svlan
+      responses:
+        '200':
+          description: OK
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+    options:
+      operationId: options-client-clientId-stag-svlan
+      summary: Verbs that the caller may use
+      tags:
+      - Client
+      description: The server answers with the verbs that the caller may use on the object that the URL names.  A request that carries a bearer token receives the verbs that the access controls of the directory permit that caller, and a Cross-Origin Resource Sharing (CORS) preflight receives the verbs that the endpoint declares.  The section 'Verbs that a caller may use' describes both answers.
+      security:
+      - {}
+      - AccessToken: []
+      responses:
+        '204':
+          $ref: '#/components/responses/onOptions'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
   /clientGroup:
     get:
       responses:
@@ -3333,6 +3761,434 @@ paths:
           $ref: '#/components/responses/onServiceUnavailable'
     options:
       operationId: options-accessDevice-accessDeviceId-port-portId-stag-svlan
+      summary: Verbs that the caller may use
+      tags:
+      - accessDevice
+      description: The server answers with the verbs that the caller may use on the object that the URL names.  A request that carries a bearer token receives the verbs that the access controls of the directory permit that caller, and a Cross-Origin Resource Sharing (CORS) preflight receives the verbs that the endpoint declares.  The section 'Verbs that a caller may use' describes both answers.
+      security:
+      - {}
+      - AccessToken: []
+      responses:
+        '204':
+          $ref: '#/components/responses/onOptions'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+  /accessDevice/{accessDeviceId}/qinq:
+    parameters:
+    - $ref: '#/components/parameters/accessDeviceId'
+    get:
+      tags:
+      - accessDevice
+      summary: List QinQ taggings on an access device
+      description: Return an array of QinQ taggings directly on an access device, with no physical port above the tagging
+      operationId: get-accessDevice-accessDeviceId-qinq
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/portQinQ'
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/portQinQ'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - $ref: '#/components/parameters/timestamps'
+      - $ref: '#/components/parameters/url'
+      - $ref: '#/components/parameters/filter_remoteAssociation'
+      - $ref: '#/components/parameters/subscribe'
+      - $ref: '#/components/parameters/scope'
+      - $ref: '#/components/parameters/access_token'
+    post:
+      tags:
+      - accessDevice
+      summary: Add a QinQ tagging to an access device
+      description: Add a new QinQ tagging directly on an access device, with no physical port above the tagging
+      operationId: post-accessDevice-accessDeviceId-qinq
+      requestBody:
+        description: Definition of the QinQ tagging
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/portQinQCreate'
+      responses:
+        '201':
+          $ref: '#/components/responses/onCreate'
+        '400':
+          $ref: '#/components/responses/onBadRequest'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '409':
+          $ref: '#/components/responses/onConflict'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - *id001
+      - *id002
+    options:
+      operationId: options-accessDevice-accessDeviceId-qinq
+      summary: Verbs that the caller may use
+      tags:
+      - accessDevice
+      description: The server answers with the verbs that the caller may use on the object that the URL names.  A request that carries a bearer token receives the verbs that the access controls of the directory permit that caller, and a Cross-Origin Resource Sharing (CORS) preflight receives the verbs that the endpoint declares.  The section 'Verbs that a caller may use' describes both answers.
+      security:
+      - {}
+      - AccessToken: []
+      responses:
+        '204':
+          $ref: '#/components/responses/onOptions'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+  /accessDevice/{accessDeviceId}/qinq/{qinqId}:
+    parameters:
+    - $ref: '#/components/parameters/accessDeviceId'
+    - $ref: '#/components/parameters/qinqId'
+    get:
+      tags:
+      - accessDevice
+      summary: Get a QinQ tagging
+      description: Return a QinQ tagging directly on an access device, with no physical port above the tagging
+      operationId: get-accessDevice-accessDeviceId-qinq-qinqId
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/portQinQ'
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/portQinQ'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - $ref: '#/components/parameters/timestamps'
+      - $ref: '#/components/parameters/url'
+    put:
+      tags:
+      - accessDevice
+      summary: Replace a QinQ tagging
+      description: Replace a QinQ tagging directly on an access device, with no physical port above the tagging.  A field set to null is removed, the same as a field left out.
+      operationId: put-accessDevice-accessDeviceId-qinq-qinqId
+      requestBody:
+        description: New definition of the QinQ tagging
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/portQinQReplace'
+      responses:
+        '200':
+          description: OK
+        '400':
+          $ref: '#/components/responses/onBadRequest'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - *id001
+      - *id002
+    patch:
+      tags:
+      - accessDevice
+      summary: Update a QinQ tagging
+      description: Partially update a QinQ tagging directly on an access device, with no physical port above the tagging
+      operationId: patch-accessDevice-accessDeviceId-qinq-qinqId
+      requestBody:
+        description: Partial definition of the QinQ tagging
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/portQinQPatch'
+      responses:
+        '200':
+          description: OK
+        '400':
+          $ref: '#/components/responses/onBadRequest'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - *id001
+      - *id002
+    delete:
+      tags:
+      - accessDevice
+      summary: Delete a QinQ tagging
+      description: Delete a QinQ tagging directly on an access device, with no physical port above the tagging
+      operationId: delete-accessDevice-accessDeviceId-qinq-qinqId
+      responses:
+        '200':
+          description: OK
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+    options:
+      operationId: options-accessDevice-accessDeviceId-qinq-qinqId
+      summary: Verbs that the caller may use
+      tags:
+      - accessDevice
+      description: The server answers with the verbs that the caller may use on the object that the URL names.  A request that carries a bearer token receives the verbs that the access controls of the directory permit that caller, and a Cross-Origin Resource Sharing (CORS) preflight receives the verbs that the endpoint declares.  The section 'Verbs that a caller may use' describes both answers.
+      security:
+      - {}
+      - AccessToken: []
+      responses:
+        '204':
+          $ref: '#/components/responses/onOptions'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+  /accessDevice/{accessDeviceId}/stag:
+    parameters:
+    - $ref: '#/components/parameters/accessDeviceId'
+    get:
+      tags:
+      - accessDevice
+      summary: List S-tag taggings on an access device
+      description: Return an array of S-tag taggings directly on an access device, with no physical port above the tagging
+      operationId: get-accessDevice-accessDeviceId-stag
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/portPhysStag'
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/portPhysStag'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - $ref: '#/components/parameters/timestamps'
+      - $ref: '#/components/parameters/url'
+      - $ref: '#/components/parameters/filter_remoteAssociation'
+      - $ref: '#/components/parameters/subscribe'
+      - $ref: '#/components/parameters/scope'
+      - $ref: '#/components/parameters/access_token'
+    post:
+      tags:
+      - accessDevice
+      summary: Add a S-tag tagging to an access device
+      description: Add a new S-tag tagging directly on an access device, with no physical port above the tagging
+      operationId: post-accessDevice-accessDeviceId-stag
+      requestBody:
+        description: Definition of the S-tag tagging
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/portPhysStagCreate'
+      responses:
+        '201':
+          $ref: '#/components/responses/onCreate'
+        '400':
+          $ref: '#/components/responses/onBadRequest'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '409':
+          $ref: '#/components/responses/onConflict'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - *id001
+      - *id002
+    options:
+      operationId: options-accessDevice-accessDeviceId-stag
+      summary: Verbs that the caller may use
+      tags:
+      - accessDevice
+      description: The server answers with the verbs that the caller may use on the object that the URL names.  A request that carries a bearer token receives the verbs that the access controls of the directory permit that caller, and a Cross-Origin Resource Sharing (CORS) preflight receives the verbs that the endpoint declares.  The section 'Verbs that a caller may use' describes both answers.
+      security:
+      - {}
+      - AccessToken: []
+      responses:
+        '204':
+          $ref: '#/components/responses/onOptions'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+  /accessDevice/{accessDeviceId}/stag/{svlan}:
+    parameters:
+    - $ref: '#/components/parameters/accessDeviceId'
+    - $ref: '#/components/parameters/svlan'
+    get:
+      tags:
+      - accessDevice
+      summary: Get a S-tag tagging
+      description: Return a S-tag tagging directly on an access device, with no physical port above the tagging
+      operationId: get-accessDevice-accessDeviceId-stag-svlan
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/portPhysStag'
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/portPhysStag'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - $ref: '#/components/parameters/timestamps'
+      - $ref: '#/components/parameters/url'
+    put:
+      tags:
+      - accessDevice
+      summary: Replace a S-tag tagging
+      description: Replace a S-tag tagging directly on an access device, with no physical port above the tagging.  A field set to null is removed, the same as a field left out.
+      operationId: put-accessDevice-accessDeviceId-stag-svlan
+      requestBody:
+        description: New definition of the S-tag tagging
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/portPhysStagReplace'
+      responses:
+        '200':
+          description: OK
+        '400':
+          $ref: '#/components/responses/onBadRequest'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - *id001
+      - *id002
+    patch:
+      tags:
+      - accessDevice
+      summary: Update a S-tag tagging
+      description: Partially update a S-tag tagging directly on an access device, with no physical port above the tagging
+      operationId: patch-accessDevice-accessDeviceId-stag-svlan
+      requestBody:
+        description: Partial definition of the S-tag tagging
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/portPhysStagPatch'
+      responses:
+        '200':
+          description: OK
+        '400':
+          $ref: '#/components/responses/onBadRequest'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      parameters:
+      - *id001
+      - *id002
+    delete:
+      tags:
+      - accessDevice
+      summary: Delete a S-tag tagging
+      description: Delete a S-tag tagging directly on an access device, with no physical port above the tagging
+      operationId: delete-accessDevice-accessDeviceId-stag-svlan
+      responses:
+        '200':
+          description: OK
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+    options:
+      operationId: options-accessDevice-accessDeviceId-stag-svlan
       summary: Verbs that the caller may use
       tags:
       - accessDevice
