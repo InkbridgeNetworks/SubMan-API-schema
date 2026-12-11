@@ -1440,6 +1440,7 @@ paths:
       - $ref: '#/components/parameters/url'
       - $ref: '#/components/parameters/filter_freeradiusClientShortname'
       - $ref: '#/components/parameters/filter_freeradiusClientGroup'
+      - $ref: '#/components/parameters/filter_freeradiusClientType'
       - $ref: '#/components/parameters/subscribe'
       - $ref: '#/components/parameters/scope'
       - $ref: '#/components/parameters/access_token'
@@ -5301,7 +5302,7 @@ components:
       required: false
       schema:
         type: string
-      description: Filter by freeradiusClientType.
+      description: Filter by freeradiusClientType (exact match).
     filter_port:
       name: filter_port
       in: query
