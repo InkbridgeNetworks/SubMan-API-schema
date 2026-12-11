@@ -3445,6 +3445,220 @@ paths:
           $ref: '#/components/responses/onUnauthorized'
         '403':
           $ref: '#/components/responses/onForbidden'
+  /cluster/config:
+    get:
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/clusterConfig'
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/clusterConfig'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      operationId: get-cluster-config
+      description: Return the config keys that an operator has created.
+      tags:
+      - Cluster configuration
+      summary: List config keys
+      parameters:
+      - $ref: '#/components/parameters/timestamps'
+      - $ref: '#/components/parameters/url'
+      - $ref: '#/components/parameters/subscribe'
+      - $ref: '#/components/parameters/scope'
+      - $ref: '#/components/parameters/access_token'
+    post:
+      operationId: post-cluster-config
+      responses:
+        '201':
+          description: Created
+        '400':
+          $ref: '#/components/responses/onBadRequest'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '409':
+          $ref: '#/components/responses/onConflict'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      description: |-
+        Create a config key, with the values of the config key.
+
+        The server defines the names of the config keys.  The server answers `400` to an `id` that the server does not define, and to a value that does not match the type of the config key.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/clusterConfigCreate'
+        description: The config key to create, and the values of the config key
+      tags:
+      - Cluster configuration
+      summary: Create a config key
+      parameters:
+      - *id001
+      - *id002
+    options:
+      operationId: options-cluster-config
+      summary: Verbs that the caller may use
+      tags:
+      - Cluster configuration
+      description: The server answers with the verbs that the caller may use on the object that the URL names.  A request that carries a bearer token receives the verbs that the access controls of the directory permit that caller, and a Cross-Origin Resource Sharing (CORS) preflight receives the verbs that the endpoint declares.  The section 'Verbs that a caller may use' describes both answers.
+      security:
+      - {}
+      - AccessToken: []
+      responses:
+        '204':
+          $ref: '#/components/responses/onOptions'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+  /cluster/config/{clusterConfigId}:
+    parameters:
+    - $ref: '#/components/parameters/clusterConfigId'
+    get:
+      tags:
+      - Cluster configuration
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/clusterConfig'
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/clusterConfig'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      operationId: get-cluster-config-clusterConfigId
+      description: Return a config key with the values of the config key.  The server answers `404` for a config key that no operator has created.
+      summary: Return a config key
+      parameters:
+      - $ref: '#/components/parameters/timestamps'
+      - $ref: '#/components/parameters/url'
+    put:
+      operationId: put-cluster-config-clusterConfigId
+      responses:
+        '200':
+          description: OK
+        '400':
+          $ref: '#/components/responses/onBadRequest'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      description: Replace the values of a config key.  Because the server ignores `type` and `description` in the body, a caller may send back the object that a GET returned.  The server answers `400` to a value that does not match the type of the config key.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/clusterConfigReplace'
+        description: New values of the config key
+      tags:
+      - Cluster configuration
+      summary: Replace the values of a config key
+      parameters:
+      - *id001
+      - *id002
+    patch:
+      operationId: patch-cluster-config-clusterConfigId
+      responses:
+        '200':
+          description: OK
+        '400':
+          $ref: '#/components/responses/onBadRequest'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      description: |-
+        Update the values of a config key.
+
+        A `value` of null removes every value.  A config key with no values restricts nothing.
+
+        The server answers `400` to a value that does not match the type of the config key.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/clusterConfigPatch'
+        description: New values of the config key
+      tags:
+      - Cluster configuration
+      summary: Update the values of a config key
+      parameters:
+      - *id001
+      - *id002
+    delete:
+      operationId: delete-cluster-config-clusterConfigId
+      responses:
+        '200':
+          description: OK
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      description: Delete a config key.  A deleted config key restricts nothing.
+      tags:
+      - Cluster configuration
+      summary: Delete a config key
+    options:
+      operationId: options-cluster-config-clusterConfigId
+      summary: Verbs that the caller may use
+      tags:
+      - Cluster configuration
+      description: The server answers with the verbs that the caller may use on the object that the URL names.  A request that carries a bearer token receives the verbs that the access controls of the directory permit that caller, and a Cross-Origin Resource Sharing (CORS) preflight receives the verbs that the endpoint declares.  The section 'Verbs that a caller may use' describes both answers.
+      security:
+      - {}
+      - AccessToken: []
+      responses:
+        '204':
+          $ref: '#/components/responses/onOptions'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
   /bulk:
     post:
       operationId: post-bulk
@@ -4214,7 +4428,7 @@ components:
           description: A friendly name that will be shown in logs
         freeradiusClientType:
           type: string
-          description: What the RADIUS client is (type/make/model)
+          description: What the RADIUS client is (type/make/model).  When the `clientType` config key of `/cluster/config` holds values, the type must be one of the values.
           example: nokia7750
         freeradiusClientGroup:
           type: string
@@ -4228,12 +4442,12 @@ components:
         freeradiusClientIpV4Binding:
           type: string
           format: ipv4
-          description: If set, the client may only connect to the service from this IPv4 address
+          description: The IPv4 source address of the Change of Authorization (CoA) requests that the RADIUS server sends to the client.  When the `coaSourceIpV4` config key of `/cluster/config` holds values, the address must be one of the values.
           example: 192.0.2.1
         freeradiusClientIpV6Binding:
           type: string
           format: ipv6
-          description: If set, the client may only connect to the service from this IPv6 address
+          description: The IPv6 source address of the Change of Authorization (CoA) requests that the RADIUS server sends to the client.  When the `coaSourceIpV6` config key of `/cluster/config` holds values, the address must be one of the values.
           example: 2001:db8::1
         freeradiusClientRegion:
           type: string
@@ -4314,6 +4528,79 @@ components:
           type: string
           description: A humanly readable comment associated with the client
           example: This RADIUS client authenticates all subscriber in the foo region of bar
+    clusterConfig:
+      title: clusterConfig
+      description: A config key and the set of values of the config key.  A config key names one set of values that is specific to the deployment.
+      allOf:
+      - $ref: '#/components/schemas/_clusterConfigFields'
+      - type: object
+        required:
+        - id
+        - value
+    clusterConfigCreate:
+      title: clusterConfigCreate
+      description: Config key definition for POST requests.
+      allOf:
+      - $ref: '#/components/schemas/_clusterConfigFields'
+      - type: object
+        required:
+        - id
+    clusterConfigReplace:
+      title: clusterConfigReplace
+      description: Config key definition for PUT requests. The identity field (id) is taken from the URL, and is ignored
+        when present in the body.
+      allOf:
+      - $ref: '#/components/schemas/_clusterConfigFields'
+    clusterConfigPatch:
+      title: clusterConfigPatch
+      description: Partial config key definition for PATCH requests. No fields are required. Setting value to null removes
+        every value.
+      allOf:
+      - $ref: '#/components/schemas/_clusterConfigFields'
+    _clusterConfigFields:
+      title: _clusterConfigFields
+      type: object
+      description: All config key fields, with no required constraints. The clusterConfig, clusterConfigCreate, clusterConfigReplace
+        and clusterConfigPatch schemas add the per-method required lists.
+      properties:
+        _url:
+          $ref: '#/components/schemas/_url'
+        id:
+          type: string
+          description: |-
+            The name of the config key.  The server defines the names of the config keys:
+
+            - `clientType`: the client types that a client may hold in `freeradiusClientType`.  Values are of type `string`.
+            - `coaSourceIpV4`: the IPv4 addresses that the RADIUS server sends Change of Authorization (CoA) requests from.  A client may hold one of the addresses in `freeradiusClientIpV4Binding`.  Values are of type `ipv4`.
+            - `coaSourceIpV6`: the IPv6 addresses that the RADIUS server sends CoA requests from.  A client may hold one of the addresses in `freeradiusClientIpV6Binding`.  Values are of type `ipv6`.
+          enum:
+          - clientType
+          - coaSourceIpV4
+          - coaSourceIpV6
+          example: clientType
+        value:
+          type: array
+          description: The values of the config key.  A GET always returns an array, including when the config key holds one value.  A config key with an empty array restricts nothing.
+          uniqueItems: true
+          items:
+            type: string
+          example:
+          - nokia7750
+          - mx204
+        type:
+          type: string
+          readOnly: true
+          description: The type that every value of the config key must match.  The server defines the type of each config key.
+          enum:
+          - string
+          - ipv4
+          - ipv6
+          example: string
+        description:
+          type: string
+          readOnly: true
+          description: What the values of the config key are for.  The server defines the description of each config key.
+          example: Client types that a client may hold in freeradiusClientType
     clientGroup:
       title: clientGroup
       x-stoplight:
@@ -4825,6 +5112,18 @@ components:
         type: string
         example: myFirstNas
       description: Identifier for a concrete class of service profile
+    clusterConfigId:
+      name: clusterConfigId
+      in: path
+      required: true
+      schema:
+        type: string
+        enum:
+        - clientType
+        - coaSourceIpV4
+        - coaSourceIpV6
+        example: clientType
+      description: 'Name of the config key: `clientType`, `coaSourceIpV4`, or `coaSourceIpV6`'
     databaseId:
       name: databaseId
       in: path
@@ -5275,6 +5574,8 @@ tags:
   description: Endpoints for managing clients.  Network elements that communicate directly with the service.
 - name: Client group
   description: Endpoints for managing groups or categories of client.
+- name: Cluster configuration
+  description: Endpoints for managing config keys.  A config key names one set of values that is specific to the deployment, such as the client types that the deployment uses.
 - name: Concrete profile (freeradiusProfile)
   description: Endpoints for managing concrete profiles, i.e. sets of attributes which will be returned to the NAS.
 - name: Directory configuration
