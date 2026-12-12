@@ -5103,7 +5103,9 @@ components:
         serviceProfile:
           type: string
           format: uri
-          description: The URI of a service profile object to apply to the subscriber
+          description: The URI of a service profile object to apply to the subscriber.  When several service profiles
+            apply to the subscriber, the RADIUS server orders the profiles by `serviceProfilePriority`, and does not use
+            the order in which the subscriber holds the profiles.
           example: http://localhost:3000/service/fixedLine/profile/INETG1M
         serviceProfileSuspended:
           type: string
@@ -5581,7 +5583,7 @@ components:
       description: |-
         An abstract definition of a class-of-service a subscriber would receive.  This object holds non-FreeRADIUS attributes which control how a subscriber is authorized/authenticated, and enables/disables additional logic that runs as the subscriber's request is processed.
 
-        This object contains multiple freeradiusPolicy objects (as children) which are the concrete implementation of the serviceProfile.  These freeradiusPolicy objects are indexed by clientGroup and describe how to implement a given serviceProfile for a type of client.
+        This object contains multiple freeradiusPolicy objects (as children) which are the concrete implementation of the serviceProfile.  These freeradiusPolicy objects are indexed by the type of client (`freeradiusClientType`) and describe how to implement a given serviceProfile for that type of client.
       allOf:
       - $ref: '#/components/schemas/_serviceProfileFields'
       - type: object
@@ -5624,14 +5626,16 @@ components:
           description: A human-readable description of the serviceProfile
         serviceProfilePriority:
           type: integer
-          description: Priority used to order this serviceProfile when several apply to a subscriber
+          description: Priority used to order this serviceProfile when several apply to a subscriber.  The RADIUS server
+            orders the profiles by this priority only, and does not use the order in which the subscriber holds the
+            profiles.
           example: 10
     freeradiusPolicy:
       title: freeradiusPolicy
       x-stoplight:
         id: ebjv3rkkgvqou
       description: |-
-        A set of FreeRADIUS attributes and assignment rules which modify attributes in the current request.  A freeradiusPolicy is the "concrete" implementation of a serviceProfile for one clientGroup, and its id is the id of that clientGroup.  A freeradiusPolicy exists only as a child of a serviceProfile or of another freeradiusPolicy.  A subscriber, a subscriberGroup, or a realm references a serviceProfile through its serviceProfile field, and the freeradiusPolicy that matches the client the subscriber connects through applies.  A freeradiusPolicy also holds a freeradiusPolicy, and the section 'A policy under a policy' describes a policy that holds a policy.
+        A set of FreeRADIUS attributes and assignment rules which modify attributes in the current request.  A freeradiusPolicy is the "concrete" implementation of a serviceProfile for one type of client, and its id is that type of client, the `freeradiusClientType` of the client.  A freeradiusPolicy exists only as a child of a serviceProfile or of another freeradiusPolicy.  A subscriber, a subscriberGroup, or a realm references a serviceProfile through its serviceProfile field, and the freeradiusPolicy that matches the client the subscriber connects through applies.  A freeradiusPolicy also holds a freeradiusPolicy, and the section 'A policy under a policy' describes a policy that holds a policy.
 
         Note: The attributes listed in the definition of the object are a subset of the attributes available.
 
