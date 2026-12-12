@@ -5096,8 +5096,9 @@ components:
           description: Why the subscriber's service was disabled or suspended
         serviceId:
           type: string
-          description: The type of access media this subscriber object relates to, e.g. fixedLine, wireless etc... Must match
-            a configured service category
+          description: The type of access media this subscriber object relates to, e.g. fixedLine or wireless.  serviceId
+            separates the subscriber objects of one subscriberId, one object per service, and does not name a `/service`
+            object.  A rename of a `/service` object leaves serviceId unchanged.
           example: fixedLine
         serviceProfile:
           type: string
@@ -6076,7 +6077,8 @@ components:
       required: true
       schema:
         type: string
-      description: Identifier for an concrete class of service profile
+      description: The type of RADIUS client (NAS type) that the policy applies to.  The RADIUS server applies the policy
+        to a client whose `freeradiusClientType` equals the policyId.  The policyId does not name a client group.
     filter_serviceProfile:
       name: filter_serviceProfile
       in: query
