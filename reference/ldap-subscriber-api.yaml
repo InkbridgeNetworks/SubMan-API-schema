@@ -85,6 +85,10 @@ info:
 
     Send a value of `*` alone as `%2A`.  `GET /realm/%2A` returns the realm whose `id` is `*`.  A segment is a wildcard only when `*` is the whole segment, so a value that holds `*` among other characters needs no escape.  `GET /realm/a*b.example.org` returns the realm whose `id` is `a*b.example.org`.  The `encodeURIComponent` function of a browser does not escape `*`.  A client that builds `/realm/${encodeURIComponent(id)}` from an `id` of `*` therefore requests every realm, not the realm whose `id` is `*`.  Send `url=1` and follow `_url`, which the server escapes, or replace a value of `*` with `%2A`.
 
+    ## Attributes that hold several values
+
+    The server returns an attribute as an array when the directory schema allows the attribute several values, even when the attribute holds one value.  Because of the array, a client reads one value and several values the same way.  A client sends such an attribute as one string or as an array of strings.  The schema of each object marks such an attribute with `multiValuedString` or `multiValuedUri`.
+
     ## Identifiers
 
     The `id` that the server returns for an object holds the values that name the object, as the directory stores the values, with no escaping.  Most objects are named by one value, and the `id` of such an object is a string.  A subscriber is named by a `subscriberId` and a `serviceId`, and a QinQ tagging by an `svlan` and a `cvlan`.  The `id` of such an object is an array of the values in that order, such as `["123456789", "fixedLine"]`.  `_url` holds the URL of the object, in which the server escapes each value.
@@ -5010,11 +5014,12 @@ components:
           description: A humanly readable description of the realm
           example: example.org subscriber are actually foo subscriber, who we are authenticating on behalf of bar
         serviceProfile:
-          type: string
-          format: uri
-          example: http://192.168.0.1/service/fixedLine/profile/INETG1M
-          description: The URI of a serviceProfile object to apply to all subscriber in this realm.  The serviceProfile object
-            must exist, and referential integrity will be enforced
+          allOf:
+          - $ref: '#/components/schemas/multiValuedUri'
+          example:
+          - http://192.168.0.1/service/fixedLine/profile/INETG1M
+          description: The URIs of the serviceProfile objects to apply to all subscribers in this realm.  Each serviceProfile
+            object must exist, and the directory keeps each link pointing at the serviceProfile object
     subscriber:
       title: subscriber
       x-stoplight:
@@ -5101,17 +5106,19 @@ components:
             object.  A rename of a `/service` object leaves serviceId unchanged.
           example: fixedLine
         serviceProfile:
-          type: string
-          format: uri
-          description: The URI of a service profile object to apply to the subscriber.  When several service profiles
-            apply to the subscriber, the RADIUS server orders the profiles by `serviceProfilePriority`, and does not use
-            the order in which the subscriber holds the profiles.
-          example: http://localhost:3000/service/fixedLine/profile/INETG1M
+          allOf:
+          - $ref: '#/components/schemas/multiValuedUri'
+          description: The URIs of the serviceProfile objects to apply to the subscriber.  When several serviceProfile objects
+            apply to the subscriber, the RADIUS server orders the objects by `serviceProfilePriority`, and does not use
+            the order in which the subscriber holds the objects.
+          example:
+          - http://localhost:3000/service/fixedLine/profile/INETG1M
         serviceProfileSuspended:
-          type: string
-          description: The URI of a service profile object to apply to the subscriber
-          format: uri
-          example: http://localhost:3000/service/fixedLine/profile/suspendedNonPayment
+          allOf:
+          - $ref: '#/components/schemas/multiValuedUri'
+          description: The URIs of the serviceProfile objects to apply to the subscriber while the subscriber is suspended
+          example:
+          - http://localhost:3000/service/fixedLine/profile/suspendedNonPayment
         subscriberGroup:
           type: array
           format: uri
@@ -5128,10 +5135,11 @@ components:
             and disconnect messages
           example: http://localhost:3000/client/192.0.2.1
         portBindingIdentifier:
-          type: string
-          format: uri
-          example: http://localhost:3000/client/192.0.2.1/port/DSLAM03-D6-KTP%20atm%200%2F0%2F0%2F44:0.35/qinq/100+25
-          description: The subscriber's unique circuit ID, either learned or pre-provisioned
+          allOf:
+          - $ref: '#/components/schemas/multiValuedUri'
+          example:
+          - http://localhost:3000/client/192.0.2.1/port/DSLAM03-D6-KTP%20atm%200%2F0%2F0%2F44:0.35/qinq/100+25
+          description: The subscriber's unique circuit IDs, either learned or pre-provisioned
         portBindingModified:
           type: string
           format: date-time
@@ -5167,23 +5175,30 @@ components:
             unit suffix)
           example: 500M
         staticIpV4Addr:
-          type: string
-          format: ipv4
-          description: Static IPv4 address assigned to the subscriber
-          example: 192.0.2.10
+          allOf:
+          - $ref: '#/components/schemas/multiValuedString'
+          description: Static IPv4 addresses that the operator assigns to the subscriber
+          example:
+          - 192.0.2.10
         staticIpV4Prefix:
-          type: string
-          description: Static IPv4 prefix assigned to the subscriber, in CIDR notation
-          example: 192.0.2.0/24
+          allOf:
+          - $ref: '#/components/schemas/multiValuedString'
+          description: Static IPv4 prefixes that the operator assigns to the subscriber, in Classless Inter-Domain Routing
+            (CIDR) notation
+          example:
+          - 192.0.2.0/24
         staticIpV6Addr:
-          type: string
-          format: ipv6
-          description: Static IPv6 address assigned to the subscriber
-          example: 2001:db8::1
+          allOf:
+          - $ref: '#/components/schemas/multiValuedString'
+          description: Static IPv6 addresses that the operator assigns to the subscriber
+          example:
+          - '2001:db8::1'
         staticIpV6Prefix:
-          type: string
-          description: Static IPv6 prefix assigned to the subscriber, in CIDR notation
-          example: 2001:db8::/48
+          allOf:
+          - $ref: '#/components/schemas/multiValuedString'
+          description: Static IPv6 prefixes that the operator assigns to the subscriber, in CIDR notation
+          example:
+          - '2001:db8::/48'
     subscriberGroup:
       title: subscriberGroup
       x-stoplight:
@@ -5230,10 +5245,11 @@ components:
           description: A humanly readable description of the subscriberGroup
           example: Gold tier residential subscribers
         serviceProfile:
-          type: string
-          format: uri
-          example: http://192.168.0.1/service/fixedLine/profile/INETG1M
-          description: The URI of a serviceProfile object to apply to all subscribers in the subscriberGroup
+          allOf:
+          - $ref: '#/components/schemas/multiValuedUri'
+          example:
+          - http://192.168.0.1/service/fixedLine/profile/INETG1M
+          description: The URIs of the serviceProfile objects to apply to all subscribers in the subscriberGroup
     client:
       title: client
       x-stoplight:
@@ -5290,10 +5306,11 @@ components:
           description: What the RADIUS client is (type/make/model).  When the `clientType` config key of `/cluster/config` holds values, the type must be one of the values.
           example: nokia7750
         freeradiusClientGroup:
-          type: string
-          description: URI of a clientGroup this client belongs to
-          example: http://example.com/clientGroup/nokia7750
-          format: uri
+          allOf:
+          - $ref: '#/components/schemas/multiValuedUri'
+          description: URIs of the client groups that the client belongs to.  A client belongs to any number of client groups
+          example:
+          - http://example.com/clientGroup/north
         freeradiusClientComment:
           type: string
           description: A humanly readable comment associated with the client
@@ -5507,11 +5524,12 @@ components:
           description: A humanly readable description of the clientGroup
           example: Nokia 7750 BNGs in the northern region
         serviceProfile:
-          type: string
-          format: uri
-          example: http://192.168.0.1/service/fixedLine/profile/INETG1M
-          description: The URI of a serviceProfile object to apply to all subscribers who authenticate through a client in
-            the clientGroup
+          allOf:
+          - $ref: '#/components/schemas/multiValuedUri'
+          example:
+          - http://192.168.0.1/service/fixedLine/profile/INETG1M
+          description: The URIs of the serviceProfile objects to apply to all subscribers who authenticate through a client
+            in the clientGroup
         clients:
           type: array
           description: URIs of the clients that belong to this group
@@ -5732,14 +5750,25 @@ components:
       - fixedLine
     multiValuedString:
       title: multiValuedString
-      description: Value of an attribute of the directory that holds one value or more.  The server returns a string for one
-        value, and an array for two values or more.  A request body sends a string for one value, and an array for two values
-        or more.
+      description: Value of an attribute of the directory that holds one value or more.  The server returns an array, even for
+        one value.  A client sends one value as a string, or any number of values as an array.
       oneOf:
       - type: string
       - type: array
         items:
           type: string
+    multiValuedUri:
+      title: multiValuedUri
+      description: Links to other objects, from an attribute of the directory that holds one link or more.  The server returns
+        an array, even for one link.  A client sends one link as a string, or any number of links as an array.
+      oneOf:
+      - type: string
+        format: uri
+      - type: array
+        uniqueItems: true
+        items:
+          type: string
+          format: uri
     portQinQ:
       title: portQinQ
       x-stoplight:

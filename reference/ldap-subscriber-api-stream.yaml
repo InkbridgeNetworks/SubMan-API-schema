@@ -386,7 +386,8 @@ components:
           body:
             id: example.org
             description: Subscribers homed in example.org
-            serviceProfile: http://localhost:3000/service/fixedLine/profile/INETG1M
+            serviceProfile:
+            - http://localhost:3000/service/fixedLine/profile/INETG1M
             _url: /realm/example.org
       - name: realmModify
         summary: A changed realm. `body` is the full new state, not a patch.
@@ -396,7 +397,8 @@ components:
           body:
             id: example.org
             description: Subscribers homed in example.org
-            serviceProfile: http://localhost:3000/service/fixedLine/profile/INETG10M
+            serviceProfile:
+            - http://localhost:3000/service/fixedLine/profile/INETG10M
             _url: /realm/example.org
       - name: realmDelete
         summary: A removed realm. `body` is a tombstone with only `id` and `_url`.
@@ -423,7 +425,8 @@ components:
             subscriberId: '0123456789'
             serviceStatus: enabled
             serviceId: fixedLine
-            serviceProfile: http://localhost:3000/service/fixedLine/profile/INETG1M
+            serviceProfile:
+            - http://localhost:3000/service/fixedLine/profile/INETG1M
             _url: /realm/example.org/subscriber/0123456789+fixedLine
       - name: subscriberGroupAdd
         summary: A new subscriber group, from `/group`.
@@ -433,7 +436,8 @@ components:
           body:
             id: business-subs
             description: Business subscribers
-            serviceProfile: http://localhost:3000/service/fixedLine/profile/BUSINESS100M
+            serviceProfile:
+            - http://localhost:3000/service/fixedLine/profile/BUSINESS100M
             _url: /group/business-subs
       - name: serviceAdd
         summary: A new service, from `/service`.
