@@ -70,7 +70,7 @@ info:
     the number of connections is not a cost. The section 'HTTP/2 and the
     TLS terminator' describes how a browser reaches the API over HTTP/2.
     Open the fewest streams that cover the records that you need. The
-    widest streams are the subtree streams of the six top-level
+    widest streams are the subtree streams of the top-level
     collections:
 
     | Stream | Records carried |
@@ -80,6 +80,7 @@ info:
     | `/service?subscribe=1&scope=subtree` | services, service profiles, and policies |
     | `/client?subscribe=1&scope=subtree` | clients and the ports and taggings of the clients |
     | `/clientGroup?subscribe=1&scope=subtree` | client groups |
+    | `/clientProfile?subscribe=1&scope=subtree` | client profiles |
     | `/accessDevice?subscribe=1&scope=subtree` | access devices and the ports and taggings of the access devices |
 
     ## HTTP/2 and the TLS terminator
@@ -259,6 +260,7 @@ channels:
         - /client/192.0.2.1/port/1%2F2%2F3/qinq
         - /client/192.0.2.1/port/1%2F2%2F3/stag
         - /clientGroup
+        - /clientProfile
         - /accessDevice
         - /accessDevice/dslam-03/port
         - /accessDevice/dslam-03/port/1%2F2%2F3/qinq
@@ -372,6 +374,7 @@ components:
               - $ref: '#/components/schemas/policyBody'
               - $ref: '#/components/schemas/clientBody'
               - $ref: '#/components/schemas/clientGroupBody'
+              - $ref: '#/components/schemas/clientProfileBody'
               - $ref: '#/components/schemas/accessDeviceBody'
               - $ref: '#/components/schemas/portPhysicalBody'
               - $ref: '#/components/schemas/portQinqBody'
@@ -656,6 +659,10 @@ components:
     clientGroupBody:
       allOf:
       - $ref: ./ldap-subscriber-api.yaml#/components/schemas/clientGroup
+      - $ref: '#/components/schemas/urlExtension'
+    clientProfileBody:
+      allOf:
+      - $ref: ./ldap-subscriber-api.yaml#/components/schemas/clientProfile
       - $ref: '#/components/schemas/urlExtension'
     accessDeviceBody:
       allOf:

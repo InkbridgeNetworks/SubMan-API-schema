@@ -2915,6 +2915,217 @@ paths:
           $ref: '#/components/responses/onUnauthorized'
         '403':
           $ref: '#/components/responses/onForbidden'
+  /clientProfile:
+    get:
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/clientProfile'
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/clientProfile'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          description: Not Found
+        '500':
+          description: Internal Server Error
+      operationId: get-clientProfile
+      description: Return an array of clientProfiles
+      tags:
+      - Client profile
+      summary: List clientProfiles
+      parameters:
+      - $ref: '#/components/parameters/timestamps'
+      - $ref: '#/components/parameters/url'
+      - $ref: '#/components/parameters/subscribe'
+      - $ref: '#/components/parameters/scope'
+      - $ref: '#/components/parameters/access_token'
+    post:
+      operationId: post-clientProfile
+      responses:
+        '201':
+          description: Created
+        '400':
+          $ref: '#/components/responses/onBadRequest'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '409':
+          $ref: '#/components/responses/onConflict'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      description: Add a new clientProfile
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/clientProfileCreate'
+        description: Definition of the clientProfile to add
+      tags:
+      - Client profile
+      summary: Add a clientProfile
+      parameters:
+      - *id001
+      - *id002
+    options:
+      operationId: options-clientProfile
+      summary: Verbs that the caller may use
+      tags:
+      - Client profile
+      description: The server answers with the verbs that the caller may use on the object that the URL names.  A request that carries a bearer token receives the verbs that the access controls of the directory permit that caller, and a Cross-Origin Resource Sharing (CORS) preflight receives the verbs that the endpoint declares.  The section 'Verbs that a caller may use' describes both answers.
+      security:
+      - {}
+      - AccessToken: []
+      responses:
+        '204':
+          $ref: '#/components/responses/onOptions'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+  /clientProfile/{clientProfileId}:
+    parameters:
+    - $ref: '#/components/parameters/clientProfileId'
+    get:
+      tags:
+      - Client profile
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/clientProfile'
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/clientProfile'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      operationId: get-clientProfile-clientProfileId
+      description: Return a clientProfile
+      summary: Return a clientProfile
+      parameters:
+      - $ref: '#/components/parameters/timestamps'
+      - $ref: '#/components/parameters/url'
+    put:
+      operationId: put-clientProfile-clientProfileId
+      responses:
+        '200':
+          description: OK
+        '400':
+          $ref: '#/components/responses/onBadRequest'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      description: Replace a clientProfile.  A field set to null is removed, the same as a field left out.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/clientProfileReplace'
+        description: New definition of the clientProfile
+      tags:
+      - Client profile
+      summary: Replace a clientProfile
+      parameters:
+      - *id001
+      - *id002
+    patch:
+      operationId: patch-clientProfile-clientProfileId
+      responses:
+        '200':
+          description: OK
+        '400':
+          $ref: '#/components/responses/onBadRequest'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      description: |-
+        Update a clientProfile replacing only the provided attributes.
+
+        Attributes with a null value will be removed.
+
+        Multi-valued attributes will have all values replaced
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/clientProfilePatch'
+        description: Partial definition of a clientProfile
+      tags:
+      - Client profile
+      summary: Update a clientProfile
+      parameters:
+      - *id001
+      - *id002
+    delete:
+      operationId: delete-clientProfile-clientProfileId
+      responses:
+        '200':
+          description: OK
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
+        '404':
+          $ref: '#/components/responses/onNotFound'
+        '500':
+          $ref: '#/components/responses/onInternalServerError'
+        '503':
+          $ref: '#/components/responses/onServiceUnavailable'
+      description: Delete a clientProfile
+      tags:
+      - Client profile
+      summary: Delete a clientProfile
+    options:
+      operationId: options-clientProfile-clientProfileId
+      summary: Verbs that the caller may use
+      tags:
+      - Client profile
+      description: The server answers with the verbs that the caller may use on the object that the URL names.  A request that carries a bearer token receives the verbs that the access controls of the directory permit that caller, and a Cross-Origin Resource Sharing (CORS) preflight receives the verbs that the endpoint declares.  The section 'Verbs that a caller may use' describes both answers.
+      security:
+      - {}
+      - AccessToken: []
+      responses:
+        '204':
+          $ref: '#/components/responses/onOptions'
+        '401':
+          $ref: '#/components/responses/onUnauthorized'
+        '403':
+          $ref: '#/components/responses/onForbidden'
   /accessDevice:
     get:
       tags:
@@ -5311,6 +5522,13 @@ components:
           description: URIs of the client groups that the client belongs to.  A client belongs to any number of client groups
           example:
           - http://example.com/clientGroup/north
+        clientProfile:
+          allOf:
+          - $ref: '#/components/schemas/multiValuedUri'
+          description: URIs of the client profiles to apply to the client, in addition to the client profiles of the client
+            groups that the client belongs to.
+          example:
+          - http://example.com/clientProfile/northernBngs
         freeradiusClientComment:
           type: string
           description: A humanly readable comment associated with the client
@@ -5538,18 +5756,153 @@ components:
             type: string
             format: uri
             example: http://localhost:3000/client/192.0.2.1
-        radiusClientSecret:
+        clientProfile:
+          allOf:
+          - $ref: '#/components/schemas/multiValuedUri'
+          example:
+          - http://192.168.0.1/clientProfile/northernBngs
+          description: The URIs of the client profiles to apply to every client in the clientGroup.  A clientGroup
+            does not hold secrets.  The server refuses a `radiusClientSecret` or a `tacacsClientSecret` on a clientGroup.
+            A null removes a secret that a clientGroup still holds from before the migration to client profiles.  To
+            remove `radiusClientSecret` from a clientGroup that also holds `radiusClientRequireMa`, set both to null in one
+            request, and the same for `tacacsClientSecret` and `tacacsClientSingleConnectionMode`.
+    clientProfile:
+      title: clientProfile
+      description: Control attributes that apply to each client that links the clientProfile, and to each client in a
+        clientGroup that links the clientProfile.  The directory stores a clientProfile as a freeradiusPolicy entry below
+        `ou=clientProfiles`.  The server adds the auxiliary object class of each protocol whose attributes the request
+        body carries, as the server does for a freeradiusPolicy below a serviceProfile.  A server that applies several
+        clientProfiles to a client orders the clientProfiles by the priority attribute of the protocol, such as
+        `radiusProfilePriority`, when the deployment configures the order.
+      allOf:
+      - $ref: '#/components/schemas/_clientProfileFields'
+      - type: object
+        required:
+        - id
+    clientProfileCreate:
+      title: clientProfileCreate
+      description: clientProfile definition for POST requests.
+      allOf:
+      - $ref: '#/components/schemas/_clientProfileFields'
+      - type: object
+        required:
+        - id
+    clientProfileReplace:
+      title: clientProfileReplace
+      description: clientProfile definition for PUT requests. The identity field (id) is taken from the URL, and is ignored
+        when present in the body.
+      allOf:
+      - $ref: '#/components/schemas/_clientProfileFields'
+    clientProfilePatch:
+      title: clientProfilePatch
+      description: Partial clientProfile definition for PATCH requests. No fields are required. Setting a field to null
+        removes the attribute.
+      allOf:
+      - $ref: '#/components/schemas/_clientProfileFields'
+    _clientProfileFields:
+      title: _clientProfileFields
+      type: object
+      description: All clientProfile fields, with no required constraints. The clientProfile, clientProfileCreate,
+        clientProfileReplace, and clientProfilePatch schemas add the per-method required lists.
+      properties:
+        _url:
+          $ref: '#/components/schemas/_url'
+        id:
           type: string
-          format: password
-          description: Shared RADIUS secret applied to the group of clients.  Providing this makes the group RADIUS-capable;
-            removing it (a PUT without it, or a PATCH setting it to null) removes RADIUS capability.
-          example: testing123
-        tacacsClientSecret:
+          description: The identifier for the clientProfile
+          example: northernBngs
+        description:
           type: string
-          format: password
-          description: Shared TACACS key applied to the group of clients.  Providing this makes the group TACACS-capable;
-            removing it (a PUT without it, or a PATCH setting it to null) removes TACACS capability.
-          example: testing123
+          description: A humanly readable description of the clientProfile
+          example: Secrets of the Nokia 7750 BNGs in the northern region
+        radiusAttribute:
+          allOf:
+          - $ref: '#/components/schemas/multiValuedString'
+          description: Attribute that the RADIUS server applies to each client that the clientProfile applies to, in the
+            format `<list>.<attribute> <op> <value>`.
+          example:
+          - control.FreeRADIUS-Client-Secret := 'testing123'
+        radiusProfilePriority:
+          type: string
+          example: '10'
+          description: Priority of the clientProfile for the RADIUS server, when several clientProfiles apply to a
+            client.  The deployment configures whether the RADIUS server orders the clientProfiles by the priority, and in
+            which direction.  The directory holds the value as an integer, and the server returns the value as a string.
+        radiusProfileCondition:
+          allOf:
+          - $ref: '#/components/schemas/multiValuedString'
+          description: Condition under which the RADIUS server applies the clientProfile.
+        radiusProfileFallthrough:
+          allOf:
+          - $ref: '#/components/schemas/multiValuedString'
+          description: Condition under which the RADIUS server applies further clientProfiles after the RADIUS server
+            applies the clientProfile.
+        tacacsAttribute:
+          allOf:
+          - $ref: '#/components/schemas/multiValuedString'
+          description: Attribute that the TACACS+ server applies to each client that the clientProfile applies to, in the
+            format `<list>.<attribute> <op> <value>`.
+          example:
+          - control.FreeRADIUS-Client-Secret := 'testing123'
+        tacacsProfilePriority:
+          type: string
+          example: '10'
+          description: Priority of the clientProfile for the TACACS+ server, when several clientProfiles apply to a
+            client.  The deployment configures whether the TACACS+ server orders the clientProfiles by the priority, and in
+            which direction.  The directory holds the value as an integer, and the server returns the value as a string.
+        tacacsProfileCondition:
+          allOf:
+          - $ref: '#/components/schemas/multiValuedString'
+          description: Condition under which the TACACS+ server applies the clientProfile.
+        tacacsProfileFallthrough:
+          allOf:
+          - $ref: '#/components/schemas/multiValuedString'
+          description: Condition under which the TACACS+ server applies further clientProfiles after the TACACS+ server
+            applies the clientProfile.
+        dhcpv4Attribute:
+          allOf:
+          - $ref: '#/components/schemas/multiValuedString'
+          description: Attribute that the DHCPv4 server applies to each client that the clientProfile applies to, in the
+            format `<list>.<attribute> <op> <value>`.
+          example:
+          - control.IP-Pool.Name := 'northern'
+        dhcpv4ProfilePriority:
+          type: string
+          example: '10'
+          description: Priority of the clientProfile for the DHCPv4 server, when several clientProfiles apply to a
+            client.  The deployment configures whether the DHCPv4 server orders the clientProfiles by the priority, and in
+            which direction.  The directory holds the value as an integer, and the server returns the value as a string.
+        dhcpv4ProfileCondition:
+          allOf:
+          - $ref: '#/components/schemas/multiValuedString'
+          description: Condition under which the DHCPv4 server applies the clientProfile.
+        dhcpv4ProfileFallthrough:
+          allOf:
+          - $ref: '#/components/schemas/multiValuedString'
+          description: Condition under which the DHCPv4 server applies further clientProfiles after the DHCPv4 server
+            applies the clientProfile.
+        dhcpv6Attribute:
+          allOf:
+          - $ref: '#/components/schemas/multiValuedString'
+          description: Attribute that the DHCPv6 server applies to each client that the clientProfile applies to, in the
+            format `<list>.<attribute> <op> <value>`.
+          example:
+          - control.IP-Pool.Name-NA := 'northern'
+        dhcpv6ProfilePriority:
+          type: string
+          example: '10'
+          description: Priority of the clientProfile for the DHCPv6 server, when several clientProfiles apply to a
+            client.  The deployment configures whether the DHCPv6 server orders the clientProfiles by the priority, and in
+            which direction.  The directory holds the value as an integer, and the server returns the value as a string.
+        dhcpv6ProfileCondition:
+          allOf:
+          - $ref: '#/components/schemas/multiValuedString'
+          description: Condition under which the DHCPv6 server applies the clientProfile.
+        dhcpv6ProfileFallthrough:
+          allOf:
+          - $ref: '#/components/schemas/multiValuedString'
+          description: Condition under which the DHCPv6 server applies further clientProfiles after the DHCPv6 server
+            applies the clientProfile.
     service:
       title: service
       x-stoplight:
@@ -6002,6 +6355,14 @@ components:
         type: string
         example: myFirstNas
       description: Identifier for a concrete class of service profile
+    clientProfileId:
+      name: clientProfileId
+      in: path
+      required: true
+      schema:
+        type: string
+        example: northernBngs
+      description: Identifier of a clientProfile
     clusterConfigId:
       name: clusterConfigId
       in: path
@@ -6465,6 +6826,8 @@ tags:
   description: Endpoints for managing clients.  Network elements that communicate directly with the service.
 - name: Client group
   description: Endpoints for managing groups or categories of client.
+- name: Client profile
+  description: Endpoints for managing client profiles.  A client profile holds control attributes for each client that links the client profile, and for each client in a client group that links the client profile.
 - name: Cluster configuration
   description: Endpoints for managing config keys.  A config key names one set of values that is specific to the deployment, such as the client types that the deployment uses.
 - name: Concrete profile (freeradiusProfile)
