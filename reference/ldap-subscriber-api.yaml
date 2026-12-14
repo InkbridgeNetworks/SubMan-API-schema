@@ -5071,17 +5071,30 @@ paths:
       - Health
       security: []
       description: |
-        The server returns "Testing 123" as `text/plain` without authentication and without reading the directory.  A 200 proves only that nginx and the API code are running.  Use `GET /test` as the liveness probe, for example from a load balancer that holds no credentials.  Use `GET /` as the readiness probe.
+        The server returns "OK" as `text/plain` without authentication and without reading the directory.  A 200 proves only that nginx and the API code are running.  Use `GET /test` as the liveness probe, for example from a load balancer that holds no credentials.  Use `GET /` as the readiness probe.
 
         The server returns the same response for every method and for every path below `/test`.
       responses:
         '200':
           description: The API is running.
+          headers:
+            X-Server-Time:
+              description: Time of the server, in seconds since the epoch with milliseconds.
+              schema:
+                type: string
+                example: '1797272676.372'
+            X-Schema-Loaded-At:
+              description: Time at which the worker that answered read the schema of the directory, in seconds since the
+                epoch with milliseconds.  The header is absent until the worker has read the schema.  Each worker reads
+                the schema when the worker starts, including after a reload of nginx.
+              schema:
+                type: string
+                example: '1797272648.204'
           content:
             text/plain:
               schema:
                 type: string
-              example: Testing 123
+              example: OK
     parameters: []
   /whoami:
     get:
