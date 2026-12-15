@@ -353,7 +353,7 @@ components:
           type: string
           x-stoplight:
             id: 26plowtbpqbel
-          pattern: ^[0-9]{1,5}(.[0-9]{1,5})?[BKMGTE]$
+          pattern: ^[0-9]{1,5}(.[0-9]{1,5})?[BKMGTPE]$
           example: 500M
           description: 'Upload speed with unit suffix.  Floats are allowed but will be normalised to integers.  For example
             1.5M will be returned as 1536K. Note: This value will not be processed by the RADIUS service automatically.  It
@@ -362,7 +362,7 @@ components:
           type: string
           x-stoplight:
             id: sa0sd8wfnzdvi
-          pattern: ^[0-9]{1,5}(.[0-9]{1,5})?[BKMGTE]$
+          pattern: ^[0-9]{1,5}(.[0-9]{1,5})?[BKMGTPE]$
           example: 25.5M
           description: 'Download speed with unit suffix.  Floats are allowed but will be normalised to integers.  For example
             1.5M will be returned as 1536K. 536K. Note: This value will not be processed by the RADIUS service automatically.  It

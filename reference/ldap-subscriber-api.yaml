@@ -87,7 +87,11 @@ info:
 
     ## Attributes that hold several values
 
-    The server returns an attribute as an array when the directory schema allows the attribute several values, even when the attribute holds one value.  Because of the array, a client reads one value and several values the same way.  A client sends such an attribute as one string or as an array of strings.  The schema of each object marks such an attribute with `multiValuedString` or `multiValuedUri`.
+    The server returns an attribute as an array when the directory schema allows the attribute several values, even when the attribute holds one value.  Because of the array, a client reads one value and several values the same way.  A client sends such an attribute as one value or as an array of values.  The schema of each object marks such an attribute with `multiValuedString` or `multiValuedUri`.
+
+    ## Booleans and integers
+
+    The server returns an attribute of the LDAP Boolean syntax as a JSON boolean, and an attribute of the LDAP Integer syntax as a JSON number.  The schema of the directory assigns the syntax of each attribute.  Send a boolean or a number.  The server also accepts the strings `"TRUE"` and `"FALSE"` for a boolean, and an integer string, such as `"500"`, for an integer.  The server answers `400` to any other value, and to an array for an attribute that holds one value.  A speed field of a deployment with human-readable speeds also accepts a unit suffix, which the field describes.
 
     ## Identifiers
 
@@ -5389,15 +5393,23 @@ components:
               - 'false':   any modification triggers a CoA-Request.
               - 'oneshot': sends an immediate Disconnect-Request, then reverts to 'false'.
         serviceSpeedUpload:
-          type: string
-          description: Maximum upload bandwidth for the subscriber, as a human-readable rate (digits followed by a B/K/M/G/T/E
-            unit suffix)
-          example: 500M
+          oneOf:
+          - type: integer
+          - type: string
+          description: Maximum upload bandwidth for the subscriber, in bytes per second.  A deployment with human-readable speeds
+            returns a rate as a number followed by a B/K/M/G/T/P/E unit suffix, such as `500M`.  The deployment accepts an
+            integer, or a number followed by a unit suffix, and answers `400` to a string without a suffix.  Any other
+            deployment returns an integer, and accepts an integer or an integer string.
+          example: 500000000
         serviceSpeedDownload:
-          type: string
-          description: Maximum download bandwidth for the subscriber, as a human-readable rate (digits followed by a B/K/M/G/T/E
-            unit suffix)
-          example: 500M
+          oneOf:
+          - type: integer
+          - type: string
+          description: Maximum download bandwidth for the subscriber, in bytes per second.  A deployment with human-readable speeds
+            returns a rate as a number followed by a B/K/M/G/T/P/E unit suffix, such as `500M`.  The deployment accepts an
+            integer, or a number followed by a unit suffix, and answers `400` to a string without a suffix.  Any other
+            deployment returns an integer, and accepts an integer or an integer string.
+          example: 500000000
         staticIpV4Addr:
           allOf:
           - $ref: '#/components/schemas/multiValuedString'
@@ -5836,11 +5848,11 @@ components:
           example:
           - control.FreeRADIUS-Client-Secret := 'testing123'
         radiusProfilePriority:
-          type: string
-          example: '10'
+          type: integer
+          example: 10
           description: Priority of the clientProfile for the RADIUS server, when several clientProfiles apply to a
             client.  The deployment configures whether the RADIUS server orders the clientProfiles by the priority, and in
-            which direction.  The directory holds the value as an integer, and the server returns the value as a string.
+            which direction.
         radiusProfileCondition:
           allOf:
           - $ref: '#/components/schemas/multiValuedString'
@@ -5858,11 +5870,11 @@ components:
           example:
           - control.FreeRADIUS-Client-Secret := 'testing123'
         tacacsProfilePriority:
-          type: string
-          example: '10'
+          type: integer
+          example: 10
           description: Priority of the clientProfile for the TACACS+ server, when several clientProfiles apply to a
             client.  The deployment configures whether the TACACS+ server orders the clientProfiles by the priority, and in
-            which direction.  The directory holds the value as an integer, and the server returns the value as a string.
+            which direction.
         tacacsProfileCondition:
           allOf:
           - $ref: '#/components/schemas/multiValuedString'
@@ -5880,11 +5892,11 @@ components:
           example:
           - control.IP-Pool.Name := 'northern'
         dhcpv4ProfilePriority:
-          type: string
-          example: '10'
+          type: integer
+          example: 10
           description: Priority of the clientProfile for the DHCPv4 server, when several clientProfiles apply to a
             client.  The deployment configures whether the DHCPv4 server orders the clientProfiles by the priority, and in
-            which direction.  The directory holds the value as an integer, and the server returns the value as a string.
+            which direction.
         dhcpv4ProfileCondition:
           allOf:
           - $ref: '#/components/schemas/multiValuedString'
@@ -5902,11 +5914,11 @@ components:
           example:
           - control.IP-Pool.Name-NA := 'northern'
         dhcpv6ProfilePriority:
-          type: string
-          example: '10'
+          type: integer
+          example: 10
           description: Priority of the clientProfile for the DHCPv6 server, when several clientProfiles apply to a
             client.  The deployment configures whether the DHCPv6 server orders the clientProfiles by the priority, and in
-            which direction.  The directory holds the value as an integer, and the server returns the value as a string.
+            which direction.
         dhcpv6ProfileCondition:
           allOf:
           - $ref: '#/components/schemas/multiValuedString'
@@ -6083,10 +6095,9 @@ components:
           example: priv-lvl := 15
           description: TACACS+ attribute in the form `[<list>.]<attr> <op> <value>`.
         tacacsProfilePriority:
-          type: string
-          example: '10'
-          description: Priority that orders the freeradiusPolicy when several policies apply.  The directory holds the value
-            as an integer, and the server returns the value as a string.
+          type: integer
+          example: 10
+          description: Priority that orders the freeradiusPolicy when several policies apply.
         tacacsProfileCondition:
           allOf:
           - $ref: '#/components/schemas/multiValuedString'
