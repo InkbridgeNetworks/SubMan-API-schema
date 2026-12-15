@@ -5593,6 +5593,52 @@ components:
           type: boolean
           description: Whether the TACACS client keeps one connection open for many requests (single connection mode) instead
             of one connection per request.
+        dhcpv4GatewayIdentifier:
+          allOf:
+          - $ref: '#/components/schemas/multiValuedString'
+          description: Identifiers of the client as a DHCPv4 relay agent, usually the Remote ID of DHCP option 82.
+          example:
+          - remote-id-1
+        dhcpv4GatewayAddr:
+          allOf:
+          - $ref: '#/components/schemas/multiValuedIpv4'
+          description: IPv4 addresses of the client as a DHCPv4 relay agent, usually the GIADDR field of the requests that the
+            client relays.  The server answers `400` to a value that is not an IPv4 address, including a prefix such as
+            `192.0.2.0/24`.
+          example:
+          - 192.0.2.1
+        dhcpv4PoolName:
+          type: string
+          description: Name of the IPv4 address pool that applies to the requests that the client relays.
+          example: northern-v4
+        dhcpv6GatewayIdentifier:
+          allOf:
+          - $ref: '#/components/schemas/multiValuedString'
+          description: Identifiers of the client as a DHCPv6 relay agent.
+          example:
+          - remote-id-6
+        dhcpv6GatewayAddr:
+          allOf:
+          - $ref: '#/components/schemas/multiValuedIpv6'
+          description: IPv6 addresses of the client as a DHCPv6 relay agent.  The server answers `400` to a value that is not an
+            IPv6 address, including a prefix such as `2001:db8::/32`.
+          example:
+          - 2001:db8::1
+        dhcpv6PoolNameNA:
+          type: string
+          description: Name of the IPv6 pool of non-temporary addresses (IA_NA) that applies to the requests that the client
+            relays.
+          example: northern-na
+        dhcpv6PoolNamePD:
+          type: string
+          description: Name of the IPv6 pool of delegated prefixes (IA_PD) that applies to the requests that the client
+            relays.
+          example: northern-pd
+        dhcpv6PoolNameTA:
+          type: string
+          description: Name of the IPv6 pool of temporary addresses (IA_TA) that applies to the requests that the client
+            relays.
+          example: northern-ta
     accessDevice:
       title: accessDevice
       description: An accessDevice known to the RADIUS service.  Identical to clients but cannot communicate directly with
@@ -6135,6 +6181,32 @@ components:
       - type: array
         items:
           type: string
+    multiValuedIpv4:
+      title: multiValuedIpv4
+      description: IPv4 addresses, from a directory attribute that holds one address or more.  The server returns an array,
+        even for one address.  A client sends one address as a string, or any number of addresses as an array.  The server
+        checks the format of an address that a request writes.
+      oneOf:
+      - type: string
+        format: ipv4
+      - type: array
+        uniqueItems: true
+        items:
+          type: string
+          format: ipv4
+    multiValuedIpv6:
+      title: multiValuedIpv6
+      description: IPv6 addresses, from a directory attribute that holds one address or more.  The server returns an array,
+        even for one address.  A client sends one address as a string, or any number of addresses as an array.  The server
+        checks the format of an address that a request writes.
+      oneOf:
+      - type: string
+        format: ipv6
+      - type: array
+        uniqueItems: true
+        items:
+          type: string
+          format: ipv6
     multiValuedUri:
       title: multiValuedUri
       description: Links to other objects, from an attribute of the directory that holds one link or more.  The server returns
